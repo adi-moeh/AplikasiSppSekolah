@@ -1,16 +1,16 @@
 -- phpMyAdmin SQL Dump
--- version 4.8.2
+-- version 5.0.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 08, 2018 at 05:46 AM
--- Server version: 10.1.34-MariaDB
--- PHP Version: 5.6.37
+-- Generation Time: Apr 30, 2026 at 07:59 PM
+-- Server version: 10.4.11-MariaDB
+-- PHP Version: 7.4.3
 
--- SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
--- SET AUTOCOMMIT = 0;
--- START TRANSACTION;
--- SET time_zone = "+00:00";
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET AUTOCOMMIT = 0;
+START TRANSACTION;
+SET time_zone = "+00:00";
 
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
@@ -40,8 +40,8 @@ CREATE TABLE `admin` (
 --
 
 INSERT INTO `admin` (`idadmin`, `username`, `password`, `namalengkap`) VALUES
-(1, 'admin', 'd033e22ae348aeb5660fc2140aec35850c4da997', 'erick irwansyah '),
-(3, 'operator', '40bd001563085fc35165329ea1ff5c5ecbdbbeef', 'meyki ardiansyah'),
+(1, 'admin', 'admin', 'admin'),
+(3, 'operator', '092da6a95c45e84dde0d6e9857e4541401c6ee14', 'ahmad faiz'),
 (4, 'operator', '40bd001563085fc35165329ea1ff5c5ecbdbbeef', 'Awaludin'),
 (5, NULL, '4b583376b2767b923c3e1da60d10de59', NULL);
 
@@ -128,11 +128,11 @@ INSERT INTO `spp` (`idspp`, `idsiswa`, `jatuhtempo`, `bulan`, `nobayar`, `tglbay
 (1, 23, '2018-10-10', 'Oktober  2018', '20170919', '2018-09-24', 250000, 'LUNAS', 1),
 (2, 23, '2018-11-10', 'November  2018', '1809240001', '2018-09-24', 250000, 'LUNAS', 1),
 (3, 23, '2018-12-10', 'Desember  2018', '1809240002', '2018-09-24', 250000, 'LUNAS', 1),
-(4, 23, '2019-01-10', 'januari  2019', NULL, NULL, 250000, NULL, NULL),
-(5, 23, '2019-02-10', 'Februari  2019', NULL, NULL, 250000, NULL, NULL),
-(6, 23, '2019-03-10', 'Maret  2019', NULL, NULL, 250000, NULL, NULL),
-(7, 23, '2019-04-10', 'April  2019', NULL, NULL, 250000, NULL, NULL),
-(8, 23, '2019-05-10', 'Mei  2019', NULL, NULL, 250000, NULL, NULL),
+(4, 23, '2019-01-10', 'januari  2019', '2206190001', '2022-06-19', 250000, 'LUNAS', 1),
+(5, 23, '2019-02-10', 'Februari  2019', '2206190002', '2022-06-19', 250000, 'LUNAS', 1),
+(6, 23, '2019-03-10', 'Maret  2019', '2206190003', '2022-06-19', 250000, 'LUNAS', 1),
+(7, 23, '2019-04-10', 'April  2019', '2206240001', '2022-06-24', 250000, 'LUNAS', 1),
+(8, 23, '2019-05-10', 'Mei  2019', '2206240002', '2022-06-24', 250000, 'LUNAS', 1),
 (9, 23, '2019-06-10', 'Juni  2019', NULL, NULL, 250000, NULL, NULL),
 (10, 23, '2019-07-10', 'Juli  2019', NULL, NULL, 250000, NULL, NULL),
 (11, 23, '2019-08-10', 'Agustus  2019', NULL, NULL, 250000, NULL, NULL),
@@ -343,12 +343,6 @@ ALTER TABLE `siswa`
 ALTER TABLE `spp`
   ADD CONSTRAINT `fk_admin` FOREIGN KEY (`idadmin`) REFERENCES `admin` (`idadmin`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_siswa` FOREIGN KEY (`idsiswa`) REFERENCES `siswa` (`idsiswa`) ON DELETE CASCADE ON UPDATE CASCADE;
-
---
--- Constraints for table `walikelas`
---
-ALTER TABLE `walikelas`
-  ADD CONSTRAINT `fk_guru` FOREIGN KEY (`idguru`) REFERENCES `guru` (`idguru`) ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
